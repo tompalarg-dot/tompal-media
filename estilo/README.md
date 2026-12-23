@@ -26,3 +26,21 @@ python3 qc_texto.py pieza.png '[x0,y0,x1,y1]' '["medicube","ZERO PORE PAD","AHA"
 python3 render_estilo.py spec.json salida.png
 ```
 Requisitos: `pip install rapidocr-onnxruntime playwright` y Chrome/Chromium.
+
+## VARIEDAD (pedido de Tomás, 23-12): no todo con flechitas
+"No quiero que sean todos iguales": el feed tiene que ir alternando estilos. `render_estilo.py` tiene 5 variantes (`"variante"` en el spec):
+| Variante | Cómo se ve | Mejor para |
+|---|---|---|
+| `flechitas` | título + 2-3 notas manuscritas con flechas | producto con 2-3 beneficios para señalar |
+| `editorial` | escena a sangre, título grande + `bajada` de 1 línea, sin notas | producto lindo, lanzamiento, mood |
+| `lista` | título + `pasos` numerados (3-4) sobre un velo crema suave | rutinas, pasos, "cómo se usa" |
+| `marco` | foto enmarcada con borde crema, título y bajada arriba (tipo revista, el estilo "split" de noviembre) | posts de producto, portadas de carrusel |
+| `frase` | frase o pregunta grande centrada sobre la foto oscurecida | historias de gancho, mitos, preguntas |
+
+Reglas de rotación (obligatorias):
+1. En el feed (posts + portadas de carrusel), **nunca la misma variante en 2 días seguidos**, y como máximo **2 piezas de feed con `flechitas` por semana**.
+2. Las historias también rotan: máximo 2 con `flechitas` por semana, y la historia de un día **no repite la variante del post de ese día**.
+3. Mirá las variantes de la semana anterior (estado_DD-MM.json) para no arrancar la semana con la misma que terminó.
+4. Carruseles: la portada y las láminas internas pueden mezclar variantes (ej. portada `marco`, láminas `flechitas`/`lista`, cierre `editorial`).
+5. `frase` va con una foto donde el producto no esté en el centro (o sin producto: baño, toallas, luz): nunca desenfocar ni tapar una etiqueta.
+6. Anotá la variante de cada pieza en el estado de la semana y en la hoja de contacto revisá que el feed se vea variado.
